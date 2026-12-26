@@ -92,11 +92,11 @@ L'adresse affichée est **Quartier Takaddoum, Rabat, Maroc** (clé `footer_addre
 
 ### b) Modifier le produit — `js/script.js`
 
-1. Le tableau `PRODUCTS` contient une seule entrée, `trio` : image `images/product-trio-2.jpg`, galerie `['images/product-trio-2.jpg', 'images/product-trio-1.jpg']`, dimensions 1024 × 1280, catégorie `gift`, badge `badge_raw`, variante unique `trio` (3 × 250 g) à **300 DH**.
+1. Le tableau `PRODUCTS` contient une seule entrée, `trio` : image `images/product-trio-2.jpg`, galerie `['images/product-trio-2.jpg', 'images/product-trio-1.jpg', 'images/product-trio-3.jpg', 'images/product-trio-4.jpg', 'images/product-trio-5.jpg']`, dimensions 1024 × 1280, catégorie `gift`, badge `badge_raw`, variante unique `trio` (3 × 250 g) à **300 DH**.
 2. Pour ajouter un futur produit réel : ajoutez une entrée dans `PRODUCTS` (identifiant, image, catégorie `floral` / `mountain` / `rare` / `gift`, badge éventuel, variantes et prix en DH) et sa photo dans `images/`. Pour plusieurs photos dans la fiche produit, ajoutez un tableau `gallery` (la première photo sert de vignette sur la carte, les suivantes s'affichent en miniatures dans la modale) ; `w` et `h` indiquent les dimensions réelles de l'image.
 3. Renseignez les textes dans `I18N.fr`, `I18N.en` et `I18N.ar` avec les clés `p_<id>_name`, `p_<id>_notes`, `p_<id>_origin`, `p_<id>_desc` (ainsi que `fmt_<variante>` pour les formats).
 
-> Les deux photos `images/product-trio-1.jpg` et `images/product-trio-2.jpg` sont les photos réelles du produit fournies par la marque. Aucun autre visuel produit n'est utilisé.
+> Les cinq photos `images/product-trio-1.jpg` à `images/product-trio-5.jpg` sont des visuels réels du produit : les deux photos fournies par la marque (`product-trio-1.jpg` et `product-trio-2.jpg`) et trois recadrages rapprochés extraits de ces deux photos (`product-trio-3.jpg` : miels de Sidr et d'Eucalyptus qui coulent, `product-trio-4.jpg` : pot de caroube, `product-trio-5.jpg` : pot d'eucalyptus). Aucune photo de stock n'est utilisée.
 
 ### c) Traductions et textes
 
@@ -135,7 +135,7 @@ La liste des villes proposées à la commande se trouve dans `MA_REGIONS` (`js/s
 
 - **Polices** (Google Fonts, licence SIL Open Font License 1.1, auto-hébergées) : Cormorant Garamond, Manrope, Tajawal.
 - **Scène 3D** : [Three.js](https://threejs.org/) r149, licence MIT, auto-hébergé dans `js/vendor/three.min.js` ; géométrie et textures procédurales générées par `js/three-hero.js` (aucun modèle 3D ni image externe).
-- **Photographies** : `images/product-trio-1.jpg` et `images/product-trio-2.jpg` sont les photos réelles du produit fournies par la marque. Aucune photo de stock n'est utilisée.
+- **Photographies** : `images/product-trio-1.jpg` à `images/product-trio-5.jpg` sont des visuels réels du produit fournis par la marque (deux photos d'origine et trois recadrages rapprochés). Aucune photo de stock n'est utilisée.
 - **Icônes** : SVG dessinées sur mesure dans `js/script.js`.
 
 ## 6. Limites et mise en production
