@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin-assets/
+Disallow: /manifest-admin.webmanifest
+Disallow: /sw-admin.js
+Disallow: /backend/
+
+Sitemap: https://ibrahimhoney.github.io/sitemap.xml
