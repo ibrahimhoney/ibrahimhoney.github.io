@@ -3923,6 +3923,41 @@ html[lang="ar"] .timeline-item h3 {
   transform: scale(1.045);
 }
 
+/* ---------- Accueil : scènes d'ambiance ---------- */
+.home-scenes__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.home-scenes__item {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--sand);
+  box-shadow: 0 20px 45px rgba(30, 16, 9, 0.12);
+}
+
+.home-scenes__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.1s var(--ease-out);
+}
+
+.home-scenes__item:hover img {
+  transform: scale(1.045);
+}
+
+.home-scenes__foot {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(24px, 3.2vw, 38px);
+}
+
 /* ---------- Contact ---------- */
 .contact-layout {
   display: grid;
@@ -5219,6 +5254,14 @@ html[lang="ar"] .confirmation-meta strong {
     grid-column: 1 / -1;
     height: 230px;
   }
+
+  .home-scenes__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-scenes__item {
+    border-radius: 22px;
+  }
 }
 
 @media (max-width: 860px) {
@@ -5352,6 +5395,19 @@ html[lang="ar"] .confirmation-meta strong {
 
   .product-gallery__item--wide {
     aspect-ratio: 4 / 3;
+  }
+
+  .home-scenes__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .home-scenes__item {
+    border-radius: 20px;
+  }
+
+  .home-scenes__foot {
+    margin-top: 22px;
   }
 
   .site-footer__grid {
