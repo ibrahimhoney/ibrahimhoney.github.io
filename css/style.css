@@ -1872,12 +1872,22 @@ dialog.modal::backdrop {
   inset-inline-start: 14px;
   z-index: 3;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
   max-width: calc(100% - 28px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+
+.modal__thumbs::-webkit-scrollbar {
+  display: none;
 }
 
 .modal__thumb {
+  flex: 0 0 auto;
   width: 52px;
   height: 52px;
   padding: 0;
@@ -2129,6 +2139,7 @@ html[lang="ar"] .modal__total strong {
     bottom: 10px;
     inset-inline-start: 10px;
     gap: 6px;
+    max-width: calc(100% - 20px);
   }
 
   .modal__thumb {
@@ -3895,6 +3906,11 @@ html[lang="ar"] .timeline-item h3 {
   aspect-ratio: 17 / 11;
 }
 
+.product-gallery__item--scene {
+  grid-column: span 3;
+  aspect-ratio: 4 / 3;
+}
+
 .product-gallery__item img {
   display: block;
   width: 100%;
@@ -5329,6 +5345,7 @@ html[lang="ar"] .confirmation-meta strong {
 
   .product-gallery__item:first-child,
   .product-gallery__item--wide,
+  .product-gallery__item--scene,
   .product-gallery__item--lead {
     grid-column: 1 / -1;
   }
@@ -6268,7 +6285,7 @@ html[lang="ar"] .hero__badge {
   text-overflow: ellipsis;
 }
 
-/* Bloc CTA : horaires d'ouverture à la place d'un prix */
+/* Bloc CTA : disponibilité à la place d'un prix */
 .cta-card__price--hours small {
   text-transform: none;
   letter-spacing: 0.02em;
