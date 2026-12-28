@@ -1878,8 +1878,8 @@ dialog.modal::backdrop {
 }
 
 .modal__thumb {
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
   padding: 0;
   border-radius: 12px;
   border: 2px solid rgba(255, 252, 247, 0.85);
@@ -3875,18 +3875,24 @@ html[lang="ar"] .timeline-item h3 {
 
 .product-gallery__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(14px, 2vw, 22px);
 }
 
 .product-gallery__item {
   position: relative;
+  grid-column: span 2;
   margin: 0;
   aspect-ratio: 3 / 4;
   border-radius: 28px;
   overflow: hidden;
   background: var(--sand);
   box-shadow: 0 20px 45px rgba(30, 16, 9, 0.12);
+}
+
+.product-gallery__item--wide {
+  grid-column: span 4;
+  aspect-ratio: 17 / 11;
 }
 
 .product-gallery__item img {
@@ -5317,11 +5323,18 @@ html[lang="ar"] .confirmation-meta strong {
   }
 
   .product-gallery__item {
+    grid-column: auto;
     border-radius: 20px;
   }
 
-  .product-gallery__item:first-child {
+  .product-gallery__item:first-child,
+  .product-gallery__item--wide,
+  .product-gallery__item--lead {
     grid-column: 1 / -1;
+  }
+
+  .product-gallery__item--wide {
+    aspect-ratio: 4 / 3;
   }
 
   .site-footer__grid {

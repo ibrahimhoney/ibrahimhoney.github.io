@@ -54,7 +54,7 @@ IBRAHIM/
 ├── js/three-hero.js    Scène 3D du hero (alvéoles dorées, gouttes, bulles, poussière)
 ├── js/vendor/          Three.js r149 auto-hébergé (licence MIT, aucun CDN)
 ├── fonts/              Polices auto-hébergées (.woff2) : Cormorant Garamond, Manrope, Tajawal
-├── images/             Logos, favicon, icône Apple 180×180 et photos réelles du Trio
+├── images/             Logos, favicon, icône Apple 180×180, photos du Trio et visuels d'ambiance
 └── README.md
 ```
 
@@ -62,7 +62,7 @@ IBRAHIM/
 
 - **Trilingue FR / EN / AR (RTL)** : changement instantané depuis l'en-tête (ou le menu mobile), sans quitter la page. La langue est mémorisée (`localStorage`, clé `ibrahim_lang`) et peut être forcée par URL : `index.html?lang=ar`. Le titre, la `meta description`, les balises de partage (`og:description`, `twitter:description`) et le libellé des fils d'Ariane sont traduits automatiquement dans la langue active (clés `meta_desc_*` et `breadcrumb_aria`).
 - **Mode nuit (dark mode)** : bouton lune / soleil dans l'en-tête, mémorisé dans `localStorage` (`ibrahim_theme`), appliqué avant le premier rendu (pas de flash) sur toutes les pages (y compris l'espace admin), avec logo clair, boutons or et contrastes adaptés ; compatible FR / EN / AR et mobile. Sans choix enregistré, le thème suit la préférence du système (`prefers-color-scheme`) ; il peut être forcé par URL : `index.html?theme=dark` ou `?theme=light`. Le `meta theme-color` suit également le thème.
-- **Produit unique réel** : le **Trio de Miels Bruts** — Caroube, Sidr et Eucalyptus, 3 pots de 250 g, non filtrés et non chauffés — au prix de **300 DH**. La fiche s'ouvre dans une modale avec galerie de deux photos réelles, quantité (max. 20) et total calculé en direct.
+- **Produit unique réel** : le **Trio de Miels Bruts** — Caroube, Sidr et Eucalyptus, 3 pots de 250 g, non filtrés et non chauffés — au prix de **300 DH**. La fiche s'ouvre dans une modale avec une galerie de sept visuels (deux photos d'origine, trois recadrages rapprochés et deux mises en scène d'ambiance), quantité (max. 20) et total calculé en direct.
 - **Expérience 3D** : scène WebGL Three.js locale dans le hero (alvéoles dorées, gouttes de miel, bulles et poussière lumineuse) avec parallaxe au survol, adaptée au mode nuit et au RTL ; inclinaison 3D avec reflet sur le visuel du hero et les cartes produit. Three.js est auto-hébergé (aucun appel externe, aucun coût), la scène est allégée sur mobile, figée sur une pose fixe avec `prefers-reduced-motion` et ignorée proprement si WebGL n'est pas disponible.
 - **Panier** : quantités, suppression, vidage, sous-total, **livraison gratuite (0 DH) partout au Maroc** et total mis à jour en direct. Persistance dans `localStorage` (`ibrahim_cart_v1`).
 - **Commande** : formulaire de coordonnées validé (**prénom**, **nom de famille**, téléphone marocain, **ville / province / préfecture** à choisir dans la liste complète des 12 régions et 75 préfectures et provinces du Maroc, **adresse** et **note facultative**), **paiement à la livraison uniquement (espèces à la réception, aucun paiement en ligne)**, récapitulatif, génération d'une référence `IB-…`, envoi de la commande formatée sur WhatsApp, puis page de confirmation (conservée au rechargement via `sessionStorage`, `ibrahim_last_order_v1`). Le panier est vidé après commande.
@@ -92,11 +92,11 @@ L'adresse affichée est **Quartier Takaddoum, Rabat, Maroc** (clé `footer_addre
 
 ### b) Modifier le produit — `js/script.js`
 
-1. Le tableau `PRODUCTS` contient une seule entrée, `trio` : image `images/product-trio-2.jpg`, galerie `['images/product-trio-2.jpg', 'images/product-trio-1.jpg', 'images/product-trio-3.jpg', 'images/product-trio-4.jpg', 'images/product-trio-5.jpg']`, dimensions 1024 × 1280, catégorie `gift`, badge `badge_raw`, variante unique `trio` (3 × 250 g) à **300 DH**.
+1. Le tableau `PRODUCTS` contient une seule entrée, `trio` : image `images/product-trio-2.jpg`, galerie `['images/product-trio-2.jpg', 'images/product-trio-1.jpg', 'images/product-trio-3.jpg', 'images/product-trio-4.jpg', 'images/product-trio-5.jpg', 'images/product-trio-6.jpg', 'images/product-trio-7.jpg']`, dimensions 1024 × 1280, catégorie `gift`, badge `badge_raw`, variante unique `trio` (3 × 250 g) à **300 DH**.
 2. Pour ajouter un futur produit réel : ajoutez une entrée dans `PRODUCTS` (identifiant, image, catégorie `floral` / `mountain` / `rare` / `gift`, badge éventuel, variantes et prix en DH) et sa photo dans `images/`. Pour plusieurs photos dans la fiche produit, ajoutez un tableau `gallery` (la première photo sert de vignette sur la carte, les suivantes s'affichent en miniatures dans la modale) ; `w` et `h` indiquent les dimensions réelles de l'image.
 3. Renseignez les textes dans `I18N.fr`, `I18N.en` et `I18N.ar` avec les clés `p_<id>_name`, `p_<id>_notes`, `p_<id>_origin`, `p_<id>_desc` (ainsi que `fmt_<variante>` pour les formats).
 
-> Les cinq photos `images/product-trio-1.jpg` à `images/product-trio-5.jpg` sont des visuels réels du produit : les deux photos fournies par la marque (`product-trio-1.jpg` et `product-trio-2.jpg`) et trois recadrages rapprochés extraits de ces deux photos (`product-trio-3.jpg` : miels de Sidr et d'Eucalyptus qui coulent, `product-trio-4.jpg` : pot de caroube, `product-trio-5.jpg` : pot d'eucalyptus). Aucune photo de stock n'est utilisée.
+> Les sept visuels `images/product-trio-1.jpg` à `images/product-trio-7.jpg` se répartissent ainsi : les deux photos fournies par la marque (`product-trio-1.jpg` et `product-trio-2.jpg`) ; trois recadrages rapprochés extraits de ces deux photos (`product-trio-3.jpg` : miels de Sidr et d'Eucalyptus qui coulent, `product-trio-4.jpg` : pot de caroube, `product-trio-5.jpg` : pot d'eucalyptus) ; et deux mises en scène d'ambiance générées par IA à partir de ces mêmes photos, puis retouchées et recadrées (`product-trio-6.jpg` : trio éclairé à la lanterne avec le miel qui coule de la cuillère, légèrement éclaircie ; `product-trio-7.jpg` : trio présenté dans un coffret en bois dans un patio ensoleillé, recadrée). Les deux photos d'origine restent l'image de référence du produit (vignette, page d'accueil, partage). Aucune photo de stock n'est utilisée.
 
 ### c) Traductions et textes
 
@@ -135,7 +135,7 @@ La liste des villes proposées à la commande se trouve dans `MA_REGIONS` (`js/s
 
 - **Polices** (Google Fonts, licence SIL Open Font License 1.1, auto-hébergées) : Cormorant Garamond, Manrope, Tajawal.
 - **Scène 3D** : [Three.js](https://threejs.org/) r149, licence MIT, auto-hébergé dans `js/vendor/three.min.js` ; géométrie et textures procédurales générées par `js/three-hero.js` (aucun modèle 3D ni image externe).
-- **Photographies** : `images/product-trio-1.jpg` à `images/product-trio-5.jpg` sont des visuels réels du produit fournis par la marque (deux photos d'origine et trois recadrages rapprochés). Aucune photo de stock n'est utilisée.
+- **Photographies** : `images/product-trio-1.jpg` à `images/product-trio-5.jpg` sont des visuels réels du produit fournis par la marque (deux photos d'origine et trois recadrages rapprochés). `images/product-trio-6.jpg` et `images/product-trio-7.jpg` sont deux mises en scène d'ambiance générées par IA à partir de ces photos, puis éclaircie et recadrée. Aucune photo de stock n'est utilisée.
 - **Icônes** : SVG dessinées sur mesure dans `js/script.js`.
 
 ## 6. Limites et mise en production
